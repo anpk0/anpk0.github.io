@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adithya Narayan Premkishore | Portfolio</title>
+<meta name="description" content="Electrical and Computer Engineering undergraduate working on machine learning, edge AI and compiler-based model quantization.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<style>
+:root{--bg:#f7f8fb;--card:#fff;--text:#161b2e;--muted:#5a6280;--accent:#2f5bea;--line:#e3e6ef;--chip:#eaeffd;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1220;--card:#161c30;--text:#e8ebf5;--muted:#9aa3c0;--accent:#7b9bff;--line:#262d47;--chip:#1e2745;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font-size:14px;white-space:nowrap}
+nav a{color:var(--muted)}nav a:hover{color:var(--accent);text-decoration:none}
+header{padding:56px 0 28px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:0 0 10px}
+.tag{color:var(--accent);font-weight:600;margin:0 0 14px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{padding:10px 18px;border-radius:10px;border:1px solid var(--accent);font-weight:600;font-size:15px}
+.btn.p{background:var(--accent);color:var(--bg)}.btn:hover{text-decoration:none;opacity:.9}
+section{padding:30px 0}
+h2{font-size:22px;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h3{margin:0 0 4px;font-size:18px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 10px}
+.card ul{margin:8px 0 0;padding-left:20px}.card li{margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--chip);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:20px;color:var(--accent)}.stat span{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:13px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.note{font-size:13px;color:var(--muted)}
+footer{padding:30px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:20px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+
+<main class="wrap">
+<header id="about">
+  <p class="tag">Electrical &amp; Computer Engineering · Edge AI</p>
+  <h1>Adithya Narayan Premkishore</h1>
+  <p class="lead">Undergraduate at MBCET, Trivandrum, working on machine learning, computer vision and software development. I focus on making neural networks run efficiently on small devices, from quantization to compiler flows on RISC-V.</p>
+  <div class="btns">
+    <a class="btn p" href="#projects">View projects</a>
+    <a class="btn" href="https://github.com/anpk0">GitHub</a>
+    <a class="btn" href="#contact">Contact</a>
+  </div>
+</header>
+
+<section id="projects">
+<h2>Projects</h2>
+
+<div class="card">
+  <h3>Adaptive Layer-Wise Fixed-Point Precision Tuning for TVM</h3>
+  <p class="meta">Final-year project · Python, Apache TVM, LLVM, RISC-V, Spike</p>
+  <p>Most quantization flows use one precision for the whole network, so the layer with the widest range limits every other layer. I designed an Adaptive Selector Mechanism (ASM) that picks a separate fixed-point binary point position per layer, maximizing SQNR under a 1% overflow limit. It needs one forward pass over 128 calibration images and no retraining.</p>
+  <div class="stats">
+    <div class="stat"><b>90.53%</b><span>ResNet-20 accuracy at 6-bit, vs 71.44% uniform</span></div>
+    <div class="stat"><b>85.59%</b><span>at 4-bit, vs 36.77% uniform</span></div>
+    <div class="stat"><b>1.88×</b><span>fewer instructions in a packed-SIMD kernel on Spike</span></div>
+  </div>
+  <ul>
+    <li>ResNet-20 / CIFAR-10 results are from PyTorch simulation (FP32 baseline 90.54%); ASM had higher SQNR on all 22 layers.</li>
+    <li>Built a TVM Relay graph-rewriting pass that applies per-layer quantization, with no accuracy change on LeNet-5.</li>
+    <li>int16 dense layers lower to RISC-V P-extension <code>macc.h00</code> through LLVM. A hand-written 64-element packed kernel (<code>macc.h00/h11</code>) retired 46.8% fewer instructions and 49% fewer memory loads than scalar code, with bit-exact output.</li>
+  </ul>
+  <p class="note">Based on the TODAES 2023 work on TVM for RISC-V packed SIMD. Full-network integer execution on Spike is future work.</p>
+</div>
+
+<div class="card">
+  <h3>Edge-Efficient Human Activity Recognition</h3>
+  <p class="meta">Quantized hybrid CNN-GRU · TensorFlow Lite Micro, CMSIS-NN, RISC-V</p>
+  <div class="stats">
+    <div class="stat"><b>~25 KB</b><span>model size, 60% smaller</span></div>
+    <div class="stat"><b>94%</b><span>validation accuracy</span></div>
+    <div class="stat"><b>10×</b><span>inference speedup</span></div>
+  </div>
+  <ul>
+    <li>Hybrid CNN-GRU pipeline for resource-constrained RISC-V edge devices, aimed at private, real-time inference.</li>
+    <li>Post-training INT8 quantization with TensorFlow Lite for Microcontrollers; deployment optimized with CMSIS-NN kernels.</li>
+    <li>73% Leave-One-Subject-Out (LOSO) cross-subject accuracy.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Automated Recipe Extraction and Step-Sequencing Tool</h3>
+  <p class="meta">Java · NLP</p>
+  <ul>
+    <li>Scrapes recipes from online sources and extracts ingredients, quantities and sequential cooking steps.</li>
+    <li>Outputs clear step-by-step instructions with the matching ingredient amounts.</li>
+    <li>Parsed steps are structured to be machine-interpretable, with future robotic execution in mind.</li>
+  </ul>
+</div>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+<div class="card">
+  <h3>Web Development Intern</h3>
+  <p class="meta">Tata Medical Diagnostics · 2025 · 3 weeks</p>
+  <ul>
+    <li>Built and maintained website features using Python and REST APIs, integrating internal and third-party services.</li>
+    <li>Integrated OpenAI&rsquo;s API into web application workflows to support automated functionality and improve user-facing features.</li>
+    <li>Worked with the team to debug, test and deploy incremental improvements.</li>
+  </ul>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<div class="grid">
+  <div class="card"><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">C</span><span class="chip">Java</span><span class="chip">SQL</span></div></div>
+  <div class="card"><h3>ML &amp; AI</h3><div class="chips"><span class="chip">Deep Learning</span><span class="chip">Computer Vision</span><span class="chip">NLP</span><span class="chip">Model Quantization</span><span class="chip">Mixed-Precision</span><span class="chip">TinyML</span><span class="chip">TensorFlow Lite Micro</span><span class="chip">LLMs</span><span class="chip">AI APIs</span></div></div>
+  <div class="card"><h3>Tools &amp; Systems</h3><div class="chips"><span class="chip">Apache TVM</span><span class="chip">LLVM</span><span class="chip">RISC-V</span><span class="chip">Spike</span><span class="chip">REST APIs</span><span class="chip">Git</span><span class="chip">SQLite</span><span class="chip">Edge AI Deployment</span></div></div>
+</div>
+</section>
+
+<section id="education">
+<h2>Education &amp; Certifications</h2>
+<div class="card">
+  <h3>B.Tech, Electrical and Computer Engineering</h3>
+  <p class="meta">Mar Baselios College of Engineering and Technology, Trivandrum · Sep 2023 – Present · CGPA 7.4/10</p>
+  <ul>
+    <li>Introduction to Large Language Models, NPTEL (IIT Delhi &amp; IIT Bombay)</li>
+    <li>Introduction to Machine Learning, NPTEL (IIT Madras)</li>
+  </ul>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<div class="card">
+  <p>Interested in internships and projects in edge AI, ML systems and compilers.</p>
+  <div class="btns">
+    <a class="btn p" href="mailto:12345678910adithya@gmail.com">Email me</a>
+    <a class="btn" href="https://github.com/anpk0">github.com/anpk0</a>
+  </div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 Adithya Narayan Premkishore · Kerala, India</div></footer>
+</body>
+</html>
